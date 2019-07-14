@@ -11,7 +11,7 @@ You can also visualize output to check if there are any problems eg. with coordi
 [robocik@jetson Xavier_ROV4]$ python3 -m tests.manual.test_yolo_model --visualize
 ```
 You should see something like this:
-
+![](https://github.com/DominikWasiolka/Xavier_ROV4/raw/Documentation/docs/images/yolo_test_image.png)
 **!!! IMPORTANT !!!**
 
 When you are visualizing output, you should press any key to close a window. Pressing "x" in the right corner of the window will close it, but the application will still be running in the background stealing you GPU resources. It's a known problem in OpenCV. If you pressed x by accident, you need to forcefully kill the app in console, e.g. by 
