@@ -50,7 +50,7 @@ Go to http://megatools.megous.com for more information
 ```
 
 
-## Troubleshoting
+## Troubleshooting
 **1. Problem with installing asciidocs or running make -C docs.**
 
 There might be some problems with wrong tex installation on Xavier (or other systems). Try solution posted in
