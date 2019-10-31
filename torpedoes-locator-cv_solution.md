@@ -8,6 +8,7 @@ getLeverCoordinates returns map X:x_coordinates, Y:y_coordinates
 
 map<string, double> HolderDetector::getLeverCoordinates(Mat frame)
 {
+ 
     Mat clonedFrame = frame.clone();
     vector<cv::Vec4i>lines = findLinesParameters(clonedFrame);
     
