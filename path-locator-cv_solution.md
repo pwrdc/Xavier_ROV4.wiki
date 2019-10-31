@@ -2,7 +2,7 @@ Xavier_ROV4/tasks/path/locator/cv_solution/
 
 Code is used to find angle of which boat has to turn following the path and a place of the turn. It was created with usage of OpenCV 4.1 library. It is based on Hough Lines algorithm which finds lines of a path contour on thresholded image. 
 
-`void PathDetector::prepareImage(cv::Mat &frame)
+void PathDetector::prepareImage(cv::Mat &frame)
 {
     cv::cvtColor(frame, frame, CV_BGR2HSV);
     
@@ -14,9 +14,9 @@ Code is used to find angle of which boat has to turn following the path and a pl
     
     cannyEdges(frame);
     
-}`
+}
 
-`vector<cv::Vec2f> PathDetector::detectLines(cv::Mat frame)
+vector<cv::Vec2f> PathDetector::detectLines(cv::Mat frame)
 {
     const int rho = 1;
     const int tresh = 50;
@@ -30,13 +30,13 @@ Code is used to find angle of which boat has to turn following the path and a pl
     HoughLines(frame, lines, rho, theta, tresh, srn, stn);
     
     return lines;
-}`
+}
 
 Program sorts lines for 2 groups based on their angle (one group for one part of the path) and finds their average. This enables to find the axis of the path and their intersection point.
 
 getIntersectionCoordinates function returns map: X:x_coordinates, Y:y_coordinates
 
-`map<string,double> PathDetector::getIntersectionCoordinates(const cv::Mat& frame)
+map<string,double> PathDetector::getIntersectionCoordinates(const cv::Mat& frame)
 {
 	cv::Mat cloned_frame = frame.clone();
     vector<double> tempVector = findLinesParameters(cloned_frame);
@@ -58,11 +58,11 @@ getIntersectionCoordinates function returns map: X:x_coordinates, Y:y_coordinate
     coordinates["y"] = y;
 
     return coordinates;
-}`
+}
 
 getRotationAngle function returns integer of an turning angle
 
-`int PathDetector::getRotationAngle(const cv::Mat& frame)
+int PathDetector::getRotationAngle(const cv::Mat& frame)
 {
     cv::Mat cloned_frame = frame.clone();
     vector<double> tempVector = findLinesParameters(cloned_frame);
@@ -74,4 +74,4 @@ getRotationAngle function returns integer of an turning angle
     printFrame(cloned_frame);
     
     return abs(angleDifference[0]) < abs(angleDifference[1]) ? int(angleDifference[1]) : int(angleDifference[0]);
-}`
+}
