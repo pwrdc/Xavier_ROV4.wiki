@@ -1,6 +1,6 @@
 Xavier_ROV4/tasks/torpedoes/locator/cv_solution/cpp_code/
 
-Code is used to find lever coordinates. It was created with usage of OpenCV 4.1 library. It is based on Probabilistic Hough Lines algorithm which finds lines of a path contour on thresholded image (both functions included in additional library - ImageProcessing).
+Code is used to find lever coordinates. It was created with usage of OpenCV 4.1 library. It is based on Probabilistic Hough Lines algorithm which finds lines on a lever contour on thresholded image (both functions included in additional library - ImageProcessing).
 
 Program adds all the found lines' middle points coordinates (x and y) and finds it average, so the outcome is center of the lever coordinates.
 
