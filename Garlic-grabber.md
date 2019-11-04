@@ -2,7 +2,7 @@ Grabs garlic object.
 
 Chooses place to grab from the list delivered by GarlicDetector function, based on it’s position and orientation. Computes real distance from grab point in 3 axes by comparing 2D camera image and pre-input object size and then grabs object.
 
-Runs by using run() function *xD*.
+Runs by using run() function.
 
 Parameters to set:
 self.dest_location = np.array([0, 0]) - desired grab point location towards camera (x, y) [mm]
